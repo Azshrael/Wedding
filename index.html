@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сергей и Галина • 20 июля 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@400;700&family=Arimo:wght@400;500&display=swap');
+
+        :root {
+            --birch: #DDD5C7;
+            --steel-wool: #666D72;
+            --black: #1C1C1C;
+            --vintage-wine: #3F2021;
+            --accent: #3F2021;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arimo', system-ui, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: var(--birch);
+            overflow-x: hidden;
+        }
+
+        .section {
+            position: relative;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)), url('ВАША_ГЛАВНАЯ_КАРТИНКА_СВЕРХУ.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+        }
+
+        .date {
+            font-family: 'Arimo', sans-serif;
+            font-weight: 500;
+            font-size: 2.2rem;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.5rem;
+            line-height: 1.1;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .lace-divider {
+            height: 80px;
+            background: url('https://i.imgur.com/0ZfKz3D.png') repeat-x center; /* замените на реальный URL кружевной границы */
+            background-size: contain;
+            opacity: 0.85;
+        }
+
+        .content-white {
+            background: white;
+            padding: 90px 30px;
+            max-width: 820px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .invitation-text {
+            font-size: 1.35rem;
+            line-height: 1.85;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            color: #333;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            max-width: 680px;
+            height: 420px;
+            background: #f0e9df;
+            margin: 50px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 12px solid var(--birch);
+            font-size: 1.1rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        .marquee-container {
+            margin: 60px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            background: var(--vintage-wine);
+            padding: 18px 0;
+            color: white;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+        }
+
+        .marquee {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 25s linear infinite;
+        }
+
+        .marquee-reverse {
+            animation-direction: reverse;
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .location-block {
+            background: var(--vintage-wine);
+            color: white;
+            padding: 70px 40px;
+            max-width: 720px;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+
+        .location-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 16px 48px;
+            background: white;
+            color: var(--vintage-wine);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 1.15rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .program {
+            background: white;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 70px 40px;
+        }
+
+        .program h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: var(--vintage-wine);
+            margin-bottom: 50px;
+        }
+
+        .program-item {
+            margin-bottom: 45px;
+            text-align: left;
+        }
+
+        .program-item h3 {
+            color: var(--vintage-wine);
+            margin-bottom: 8px;
+        }
+
+        .love-section {
+            background: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .love-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            color: var(--vintage-wine);
+            margin-bottom: 40px;
+        }
+
+        .flowers-placeholder {
+            width: 100%;
+            max-width: 520px;
+            height: 520px;
+            margin: 40px auto;
+            background: #f8f4ef url('ВАША_КАРТИНКА_С_ЦВЕТАМИ.jpg') center/contain no-repeat;
+            border: 15px solid var(--birch);
+        }
+
+        .details {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 60px 30px;
+            background: white;
+        }
+
+        .telegram-btn {
+            background: #229ED9;
+            color: white;
+        }
+
+        .organizer {
+            background: var(--vintage-wine);
+            color: white;
+            padding: 80px 40px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .rsvp-form {
+            background: white;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 35px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--vintage-wine);
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1.05rem;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .final-note {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            line-height: 1.2;
+            color: var(--vintage-wine);
+            max-width: 680px;
+            margin: 100px auto 80px;
+        }
+
+        footer {
+            background: var(--steel-wool);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .placeholder-text {
+            font-style: italic;
+            color: #999;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Герой с верхней картинкой -->
+    <section class="hero">
+        <div>
+            <div class="date">20 ИЮЛЯ 2026</div>
+            <div class="names">Сергей и Галина</div>
+        </div>
+    </section>
+
+    <!-- Кружевной разделитель 1 -->
+    <div class="lace-divider"></div>
+
+    <!-- Основной текст приглашения на белом фоне -->
+    <section class="content-white">
+        <p class="invitation-text">
+            Дорогие и любимые!<br><br>
+            В этом году есть один день, который мы отсчитываем с особым трепетом.<br>
+            Это день, когда наша история начнет новую главу. И нет ничего важнее<br>
+            для нас, чем разделить это счастье с вами — с теми, кто всегда рядом.<br><br>
+            С огромной радостью в сердце приглашаем вас стать частью нашего<br>
+            знаменательного события — дня нашей свадьбы!<br><br>
+            Будем ждать вас, чтобы вместе создать<br>
+            теплый и искренний праздник.
+        </p>
+
+        <!-- Место под первую картинку на белом фоне -->
+        <div class="photo-placeholder">
+            [ВСТАВЬТЕ ЗДЕСЬ КАРТИНКУ 1 — например, фото пары или декор]
+        </div>
+
+        <!-- Вторая картинка под первой -->
+        <div class="photo-placeholder">
+            [ВСТАВЬТЕ ЗДЕСЬ КАРТИНКУ 2 — меньшего размера]
+        </div>
+    </section>
+
+    <!-- Бегущие строки "save the date" -->
+    <div class="marquee-container">
+        <div class="marquee">SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • </div>
+    </div>
+    <div class="marquee-container" style="margin-top: -20px;">
+        <div class="marquee marquee-reverse">SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • </div>
+    </div>
+
+    <!-- Кружевной разделитель 2 -->
+    <div class="lace-divider"></div>
+
+    <!-- Локация на фоне цвета Vintage Wine -->
+    <section style="background: var(--vintage-wine); color: white; padding: 100px 20px;">
+        <div class="location-block">
+            <div class="location-title">ЛОКАЦИЯ</div>
+            <p style="font-size: 1.4rem; line-height: 1.7;">
+                МО, Ленинский район,<br>
+                деревня Суханово<br>
+                <strong>УСАДЬБА СУХАНОВО</strong>
+            </p>
+            <a href="https://yandex.ru/maps/-/CPfpVXIg" target="_blank" class="btn">ПЕРЕЙТИ К КАРТЕ</a>
+        </div>
+
+        <div style="margin-top: 60px; font-size: 2rem; color: white; font-weight: 500;">
+            СБОР ГОСТЕЙ<br>
+            <span style="font-size: 3.5rem; font-family: 'Great Vibes', cursive;">14:00</span>
+        </div>
+    </section>
+
+    <!-- Кружевной разделитель 3 -->
+    <div class="lace-divider"></div>
+
+    <!-- Программа дня на белом фоне -->
+    <section class="program">
+        <h2>ПРОГРАММА ДНЯ</h2>
+        
+        <div class="program-item">
+            <h3>14:00 — Сбор гостей</h3>
+            <p>Не забудьте взять с собой хорошее настроение и свои улыбки.</p>
+        </div>
+        
+        <div class="program-item">
+            <h3>15:00 — Церемония</h3>
+            <p>Вы станете свидетелями трогательного момента: создание нашей семьи. Не стесняйтесь радоваться и вытирать слёзы счастья!</p>
+        </div>
+        
+        <div class="program-item">
+            <h3>15:30 — Банкет</h3>
+            <p>Нас ждет много вкусной еды, танцев и веселья.</p>
+        </div>
+        
+        <div class="program-item">
+            <h3>23:00 — Завершение вечера</h3>
+            <p>Всё, дальше мы сами. Спасибо, что были рядом!</p>
+        </div>
+    </section>
+
+    <!-- Кружевной разделитель 4 -->
+    <div class="lace-divider"></div>
+
+    <!-- Секция Love + цветы -->
+    <section class="love-section">
+        <div class="love-title">Love</div>
+        
+        <!-- Картинка с цветами как во вложении -->
+        <div class="flowers-placeholder"></div>
+
+        <p style="max-width: 720px; margin: 50px auto; font-size: 1.32rem; line-height: 1.8;">
+            Главное для нас – это вы. Ваше присутствие – лучший подарок и украшение праздника. 
+            А если вы захотите поддержать цветовую гамму нашей свадьбы, мы будем безмерно благодарны и счастливы!
+        </p>
+
+        <div class="details">
+            <h2 style="font-family: 'Great Vibes', cursive; font-size: 2.8rem; color: var(--vintage-wine); margin-bottom: 30px;">ДЕТАЛИ</h2>
+            
+            <p style="margin-bottom: 40px; font-size: 1.25rem;">
+                Лучшая поддержка для нас – ваши искренние пожелания и лучезарные улыбки! Мы не хотим утруждать вас выбором подарка, поэтому будем благодарны за любой вклад в бюджет нашего совместного будущего.
+            </p>
+            
+            <p style="margin-bottom: 40px; font-size: 1.25rem;">
+                Мы ценим традиции, но, к сожалению, не сможем в полной мере насладиться красотой и ароматом цветов. Если вы хотите порадовать нас – принесите, например, бутылочку хорошего белого вина. А на этикетке можно написать памятную дату или повод, под который мы должны будем его открыть. Это будет очень душевно!
+            </p>
+
+            <p style="font-size: 1.25rem;">
+                Мы создали группу в Telegram для всех гостей. Давайте делиться там моментами с праздника: видео, смешные фото и ваши ракурсы. А позже мы выложим туда же профессиональные работы наших фотографов.
+            </p>
+            
+            <a href="https://t.me/+oytM5rerTkhhMjBi" target="_blank" class="btn telegram-btn">ПРИСОЕДИНИТЬСЯ К ГРУППЕ</a>
+        </div>
+    </section>
+
+    <!-- Кружевной разделитель 5 -->
+    <div class="lace-divider"></div>
+
+    <!-- Организатор -->
+    <section class="organizer">
+        <h2 style="font-family: 'Great Vibes', cursive; font-size: 2.6rem; margin-bottom: 30px;">СВЯЗАТЬСЯ С ОРГАНИЗАТОРОМ</h2>
+        <p style="font-size: 1.3rem; max-width: 620px; margin: 0 auto 40px;">
+            Если вы заблудитесь, задумали сюрприз или просто хотите что-то уточнить — наша прекрасная организатор с радостью поможет вам:
+        </p>
+        <p style="font-size: 1.8rem; margin-bottom: 10px;"><strong>Яна</strong></p>
+        <p style="font-size: 1.6rem;">+7 (926) 629-27-25</p>
+        
+        <a href="https://t.me/Cvheees" target="_blank" class="btn" style="background: white; color: var(--vintage-wine);">СВЯЗАТЬСЯ В TELEGRAM</a>
+    </section>
+
+    <!-- Кружевной разделитель 6 -->
+    <div class="lace-divider"></div>
+
+    <!-- Анкета гостя -->
+    <section class="rsvp-form" id="rsvp">
+        <h2 style="font-family: 'Great Vibes', cursive; font-size: 3rem; color: var(--vintage-wine); margin-bottom: 50px;">АНКЕТА ГОСТЯ</h2>
+        <p style="margin-bottom: 50px; font-size: 1.3rem;">Пожалуйста, дайте нам знать, сможете ли вы разделить с нами этот день до: <strong>10.05.2026</strong></p>
+
+        <form id="guestForm">
+            <div class="form-group">
+                <label>Имя и фамилия</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Вы будете на свадьбе?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="attend" value="yes" onclick="toggleAllergies(true)"> Да, конечно! Ни за что не пропущу!</label>
+                    <label><input type="radio" name="attend" value="no" onclick="toggleAllergies(false)"> К сожалению, нет, но я буду с вами мысленно!</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>С кем вы придёте?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="companion" value="alone"> Один / одна</label>
+                    <label><input type="radio" name="companion" value="couple"> С парой (второй половинкой)</label>
+                </div>
+            </div>
+
+            <div class="form-group" id="allergiesGroup" style="display: none;">
+                <label>Есть ли у вас аллергии или особые пожелания по еде?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="allergy" value="no" onclick="toggleAllergyField(false)"> Нет</label>
+                    <label><input type="radio" name="allergy" value="yes" onclick="toggleAllergyField(true)"> Да</label>
+                </div>
+                <div id="allergyField" style="display: none; margin-top: 15px;">
+                    <input type="text" placeholder="Напишите ваши пожелания">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Ваши предпочтения по напиткам:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox"> Шампанское</label>
+                    <label><input type="checkbox"> Красное вино</label>
+                    <label><input type="checkbox"> Белое вино</label>
+                    <label><input type="checkbox"> Крепкий алкоголь (виски, коньяк, водка и т.д.)</label>
+                    <label><input type="checkbox"> Не пью алкоголь</label>
+                    <label><input type="checkbox"> Всё равно, я не привередливый (-ая)</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Есть ли у вас любимые песни, под которые вы готовы зажигать на танцполе?</label>
+                <textarea rows="3" placeholder="Напишите здесь..."></textarea>
+            </div>
+
+            <button type="button" onclick="submitRSVP()" class="btn" style="background: var(--vintage-wine); color: white; width: 100%; max-width: 320px; margin: 40px auto 0; display: block;">ПОДТВЕРДИТЬ ПРИСУТСТВИЕ</button>
+        </form>
+    </section>
+
+    <!-- Финальная картинка -->
+    <section style="background: var(--birch); padding: 120px 20px; text-align: center;">
+        <div class="photo-placeholder" style="height: 520px; max-width: 800px; margin: 0 auto;">
+            [ВСТАВЬТЕ ЗДЕСЬ ЗАКЛЮЧИТЕЛЬНУЮ КАРТИНКУ]
+        </div>
+    </section>
+
+    <!-- Заключительное пожелание -->
+    <section style="background: white; padding: 100px 20px; text-align: center;">
+        <div class="final-note">
+            До скорой встречи и с любовью,<br>
+            Сергей и Галина
+        </div>
+    </section>
+
+    <footer>
+        <p>С любовью создана для вашего особенного дня • 20 июля 2026</p>
+    </footer>
+
+    <script>
+        function toggleAllergies(show) {
+            document.getElementById('allergiesGroup').style.display = show ? 'block' : 'none';
+        }
+
+        function toggleAllergyField(show) {
+            document.getElementById('allergyField').style.display = show ? 'block' : 'none';
+        }
+
+        function submitRSVP() {
+            alert('Спасибо! Ваша анкета успешно отправлена. Мы очень ждём встречи с вами ❤️');
+            // Здесь можно добавить реальную отправку формы (fetch на сервер или Google Forms)
+        }
+
+        // Плавная прокрутка (если понадобится)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
